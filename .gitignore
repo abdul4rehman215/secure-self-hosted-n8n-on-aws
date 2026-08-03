@@ -1,0 +1,30 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets and runtime configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+credentials/
+
+# Temporary documents
+~$*.docx
+*.tmp
+*.bak
+
+# Local evidence and client material
+private/
+originals-private/
+client-*/
+
+# Build output
+build/
+dist/
