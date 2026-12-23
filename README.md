@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/branding/repository-banner.png" alt="Secure self-hosted n8n on AWS — cloud infrastructure, security and workflow automation" width="100%">
+  <img src="assets/branding/repository-banner.png" alt="Secure self-hosted n8n on AWS: cloud infrastructure, security and workflow automation" width="100%">
 </p>
 
 # Engineering a Secure Self-Hosted n8n Platform on AWS
 
-A production-tested n8n delivery approach combining cloud infrastructure, security engineering and workflow automation.
+This is how I put a self-hosted n8n server on AWS and keep its application port off the public internet. n8n listens only on the loopback interface, Nginx takes the public traffic over trusted HTTPS, and ModSecurity with OWASP CRS inspects the requests.
 
-This project covers the work around the workflow engine—not only the workflow itself: AWS infrastructure, controlled ingress, DNS, trusted HTTPS, reverse proxying, request inspection, OAuth integration, runtime resilience, validation and operational handover.
+The approach is production-tested. This repository covers the AWS infrastructure, DNS, OAuth integration, validation and handover, with evidence from the live deployment.
 
 <p>
   <a href="case-study/Secure_Self_Hosted_n8n_on_AWS_Case_Study.pdf"><strong>Read the full case study</strong></a>
@@ -35,7 +35,7 @@ This project covers the work around the workflow engine—not only the workflow 
 
 ## Why this project matters
 
-n8n can be installed quickly. A business-ready deployment needs more than a running container because the platform handles API credentials, webhook traffic and business automation.
+n8n can be installed quickly. A business deployment needs more than a running container, because the platform handles API credentials, webhook traffic and business automation.
 
 | Business or operational risk | Engineering response |
 |---|---|
@@ -45,8 +45,6 @@ n8n can be installed quickly. A business-ready deployment needs more than a runn
 | OAuth callback failures | Google Cloud and n8n use the same exact HTTPS redirect URI, with larger Nginx request buffers. |
 | Memory-driven interruption | Capacity was corrected after OOM troubleshooting, with swap added as a resilience layer. |
 | One-off manual delivery | The implementation was converted into reusable deployment and operations playbooks. |
-
-**The goal is simple:** build useful automation on infrastructure that is controlled, testable and recoverable.
 
 ---
 
@@ -72,7 +70,7 @@ n8n can be installed quickly. A business-ready deployment needs more than a runn
   <img src="assets/architecture/secure-n8n-architecture.png" alt="Users and webhooks pass through DNS, an AWS security group, Nginx, TLS and OWASP CRS before reaching private Dockerized n8n" width="100%">
 </p>
 
-The live request path is deliberately easy to audit:
+The live request path is short, so it is easy to audit:
 
 ```text
 Users / webhooks → Public DNS → AWS security group → Nginx + TLS
@@ -139,22 +137,22 @@ The work was converted into a **163-page AWS deployment master playbook** and a 
 
 ---
 
-## What makes my approach different
+## How I approach it
 
-My automation work starts with the same question as my security work:
+I start automation work with the same question I ask in security work:
 
 > What could expose data, interrupt operations or make recovery difficult?
 
-That changes how I deliver n8n projects:
+So on an n8n project:
 
 - I secure the platform before relying on it for workflows.
 - I reduce unnecessary public exposure.
 - I validate real request paths instead of assuming configuration is correct.
 - I plan for persistence, recovery, rollback and handover.
-- I can build the automation workflows that run on top of the platform.
+- I can also build the automation workflows that run on top of the platform.
 - I approach integrations with both business value and data protection in mind.
 
-My cybersecurity background is not separate from my automation work. It is the reason I design the surrounding infrastructure carefully.
+My background is in cybersecurity, which is why I design the surrounding infrastructure carefully.
 
 ---
 
@@ -176,8 +174,6 @@ This delivery approach has been executed successfully in a client production env
 - Backup, restore and upgrade procedures
 - WAF detection, tuning and staged promotion guidance
 - Deployment documentation and client handover
-
-**I can build the automation and engineer the secure platform it depends on.**
 
 [View services and engagement options →](SERVICES.md)
 
@@ -201,6 +197,6 @@ This delivery approach has been executed successfully in a client production env
 
 Looking for secure self-hosted automation or custom n8n workflows?
 
-**LinkedIn:** [linkedin.com/in/abdul4rehman215](https://www.linkedin.com/in/abdul4rehman215/)
+**LinkedIn:** [linkedin.com/in/abdul4rehman215](https://www.linkedin.com/in/abdul4rehman215/) · **More projects:** [github.com/abdul4rehman215](https://github.com/abdul4rehman215)
 
 Documentation, diagrams and evidence are shared under the terms in [NOTICE.md](NOTICE.md).
